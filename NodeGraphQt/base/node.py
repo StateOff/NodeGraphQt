@@ -270,7 +270,10 @@ class NodeObject(object):
         Returns:
             tuple: ``(r, g, b)`` from ``0-255`` range.
         """
-        r, g, b, a = self.model.color
+        if len(self.model.color) == 4:
+            r, g, b, a = self.model.color
+        else:
+            r, g, b = self.model.color
         return r, g, b
 
     def set_color(self, r=0, g=0, b=0):
