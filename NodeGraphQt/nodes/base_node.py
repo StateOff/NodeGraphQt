@@ -304,7 +304,7 @@ class BaseNode(NodeObject):
         self.create_property(
             name,
             value=value,
-            widget_type=NodePropWidgetEnum.QLINE_EDIT.value,
+            widget_type=NodePropWidgetEnum.QSPIN_BOX.value,
             widget_tooltip=tooltip,
             tab=tab
         )

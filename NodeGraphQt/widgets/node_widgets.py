@@ -443,7 +443,7 @@ class NodeSpinBox(NodeBaseWidget):
         Returns:
             str: current text.
         """
-        return str(self.get_custom_widget().value())
+        return self.get_custom_widget().value()
 
     def set_value(self, value=0):
         """
