@@ -744,6 +744,12 @@ class NodeItem(AbstractNodeItem):
 
         self.set_proxy_mode(width < self._proxy_mode_threshold)
 
+    def may_widget_be_visible(self, name):
+        return True
+
+    def may_port_be_visible(self, name):
+        return True
+
     def set_proxy_mode(self, mode):
         """
         Set whether to draw the node with proxy mode.
@@ -762,8 +768,8 @@ class NodeItem(AbstractNodeItem):
         self._x_item.proxy_mode = self._proxy_mode
 
         # node widget visibility.
-        for w in self._widgets.values():
-            w.widget().setVisible(visible)
+        for name, w in self._widgets.items():
+            w.widget().setVisible(visible and self.may_widget_be_visible(name))
 
         # port text is not visible in vertical layout.
         if self.layout_direction is LayoutDirectionEnum.VERTICAL.value:
@@ -774,7 +780,7 @@ class NodeItem(AbstractNodeItem):
         # input port text visibility.
         for port, text in self._input_items.items():
             if port.display_name:
-                text.setVisible(port_text_visible)
+                text.setVisible(port_text_visible and self.may_port_be_visible(port.name))
 
         # output port text visibility.
         for port, text in self._output_items.items():
