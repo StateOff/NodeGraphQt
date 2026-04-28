@@ -59,7 +59,7 @@ class BaseNode(NodeObject):
     NODE_NAME = 'Node'
 
     def __init__(self, qgraphics_item=None):
-        super(BaseNode, self).__init__(qgraphics_item or NodeItem)
+        super(BaseNode, self).__init__(qgraphics_item or NodeItem())
         self._inputs = []
         self._outputs = []
 

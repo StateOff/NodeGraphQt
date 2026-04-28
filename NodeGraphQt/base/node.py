@@ -90,7 +90,7 @@ class NodeObject(object):
                 'No qgraphics item specified for the node object!'
             )
 
-        self._view = _NodeItem()
+        self._view = _NodeItem
         self._view.type_ = self.type_
         self._view.name = self.model.name
         self._view.id = self._model.id
